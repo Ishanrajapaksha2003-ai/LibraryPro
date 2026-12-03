@@ -1,0 +1,27 @@
+erDiagram
+    USERS ||--o{ LOANS : borrows
+    BOOKS ||--o{ LOANS : "is lent in"
+    USERS ||--o{ RESERVATIONS : places
+    BOOKS ||--o{ RESERVATIONS : "queued for"
+    CATEGORIES ||--o{ BOOKS : groups
+    LOANS ||--o{ PAYMENTS : "fine paid by"
+    LOANS ||--o{ FINE_ADJUSTMENTS : "waived by"
+    LOANS ||--o{ PAYMENT_INTENTS : "online checkout"
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ EMAIL_OUTBOX : "mailed to"
+    USERS ||--o{ AUDIT_LOG : performs
+    USERS ||--o{ API_TOKENS : owns
+    USERS ||--o{ PASSWORD_RESETS : requests
+    USERS { int id PK string email UK string role "admin, librarian, member" string password_hash bool totp_enabled bool is_active }
+    BOOKS { int id PK string isbn UK string title string author int total_copies int available_copies int category_id FK }
+    LOANS { int id PK int user_id FK int book_id FK date due_date date returned_at decimal fine_amount decimal fine_paid_amount decimal fine_waived int renewals }
+    RESERVATIONS { int id PK int user_id FK int book_id FK string status "waiting, ready, cancelled" string cancel_reason datetime ready_at }
+    PAYMENTS { int id PK int loan_id FK decimal amount string method string reference UK }
+    FINE_ADJUSTMENTS { int id PK int loan_id FK decimal amount string reason int created_by FK }
+    PAYMENT_INTENTS { int id PK int loan_id FK int user_id FK string provider string provider_ref UK string status decimal amount }
+    NOTIFICATIONS { int id PK int user_id FK string type bool is_read }
+    EMAIL_OUTBOX { int id PK string to_email string subject string status }
+    AUDIT_LOG { int id PK string user_name string action string details string ip }
+    API_TOKENS { int id PK int user_id FK string token_hash UK datetime expires_at datetime revoked_at }
+    PASSWORD_RESETS { int id PK int user_id FK string token_hash UK datetime expires_at datetime used_at }
+    CATEGORIES { int id PK string name UK }

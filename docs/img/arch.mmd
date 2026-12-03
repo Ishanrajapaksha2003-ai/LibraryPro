@@ -1,0 +1,14 @@
+flowchart LR
+    B[Browser<br/>PHP views + CSS tokens<br/>vanilla JS, SVG charts, PWA-ready] -->|HTTP| FC[index.php Front controller<br/>session, CSP headers, CSRF,<br/>rate limit, router]
+    EXT[API clients<br/>Bearer lib_ tokens] -->|JSON| FC
+    CLI[bin/send_reminders.php<br/>bin/migrate.php<br/>cron / Task Scheduler] --> M
+    FC --> C[Controllers<br/>Auth Books Loans Desk<br/>Payments Members Api ...]
+    C --> M[Models: business rules + SQL<br/>Loan Reservation Payment<br/>User Reminder Analytics Audit]
+    C --> V[Views<br/>PHP templates]
+    M --> DB[(MySQL / MariaDB<br/>SQLite for tests)]
+    M --> MAIL[Mailer<br/>SMTP + email_outbox]
+    M --> PAY[Stripe / PayHere / demo gateway]
+    M --> CACHE[File cache<br/>version bump on write]
+    V --> B
+    C -->|JSON envelope| EXT
+    C -->|JSON| B

@@ -1,0 +1,9 @@
+.git
+.github
+vendor
+storage/cache/*.cache
+database/*.db
+docs/screenshots
+docs/img
+tests
+*.md

@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor Staff
+    participant JS as app.js
+    participant FC as index.php
+    participant D as DeskController
+    participant L as Loan model
+    participant A as Audit / Notification
+    Staff->>JS: scan LM000009 + ISBN, Enter
+    JS->>FC: POST desk/issue (fetch, CSRF)
+    FC->>D: route + CSRF check
+    D->>L: borrow(member, book)
+    L->>L: rules: limit, fines, stock, queue
+    L->>A: audit loan.issue + notify member
+    D-->>FC: flash + redirect
+    FC-->>JS: HTML
+    JS->>Staff: swap #page-region, refresh bell

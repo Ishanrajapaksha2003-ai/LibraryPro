@@ -1,0 +1,30 @@
+{
+    "name": "ishan/library-pro",
+    "description": "Library management system: hand-built PHP MVC with REST API, 2FA, audit trail, analytics, barcodes and online fine payments.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-mbstring": "*",
+        "ext-curl": "*",
+        "ext-openssl": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "classmap": ["app/core/", "app/models/", "app/controllers/", "database/Seeder.php"],
+        "files": ["app/core/helpers.php"]
+    },
+    "scripts": {
+        "test": "phpunit --testdox",
+        "test:legacy": ["@php tests/run_tests.php", "@php tests/http_tests.php"],
+        "migrate": "@php bin/migrate.php",
+        "reminders": "@php bin/send_reminders.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

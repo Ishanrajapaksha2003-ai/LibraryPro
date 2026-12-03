@@ -1,0 +1,53 @@
+# docker compose up --build   ->   http://localhost:8080
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      BASE_URL: http://localhost:8080
+      DB_DRIVER: mysql
+      DB_HOST: db
+      DB_NAME: library_pro
+      DB_USER: library
+      DB_PASS: library
+      DEMO_MODE: "1"                 # loads demo data on first start and shows the demo banner; set to 0 for a real library
+      # --- optional integrations (see README) ---
+      # MAIL_DRIVER: smtp
+      # SMTP_HOST: smtp.example.com
+      # SMTP_USER: ...
+      # SMTP_PASS: ...
+      # PAYMENT_GATEWAY: stripe
+      # STRIPE_SECRET_KEY: sk_test_...
+      # STRIPE_WEBHOOK_SECRET: whsec_...
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - cache:/var/www/html/storage/cache
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: library_pro
+      MYSQL_USER: library
+      MYSQL_PASSWORD: library
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # daily reminders (due-soon / overdue e-mails, reservation expiry): uncomment to run once a day
+  # cron:
+  #   build: .
+  #   entrypoint: ["sh", "-c", "while true; do php bin/send_reminders.php; sleep 86400; done"]
+  #   environment: *web-env
+  #   depends_on: [db]
+
+volumes:
+  dbdata:
+  cache:

@@ -1,0 +1,12 @@
+database/*.db
+storage/cache/*
+!storage/cache/.gitignore
+config/local.php
+vendor/
+.phpunit.result.cache
+*.log
+.DS_Store
+public/uploads/covers/*
+!public/uploads/covers/sample-*.jpg
+!public/uploads/covers/.gitkeep
+LibraryPro5.zip

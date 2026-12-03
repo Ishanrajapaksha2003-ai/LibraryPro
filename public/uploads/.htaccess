@@ -1,0 +1,8 @@
+# Uploaded covers are re-encoded JPEGs; never execute anything from here.
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+Options -ExecCGI -Indexes
+<FilesMatch "\.(?i:php|phtml|phar|pl|py|cgi)$">
+  Require all denied
+</FilesMatch>

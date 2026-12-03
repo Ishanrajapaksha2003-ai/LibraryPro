@@ -1,0 +1,19 @@
+# Render.com blueprint: one free Docker web service running the demo on SQLite.
+# (SQLite data lives on the container disk and resets on every deploy/restart - perfect for a demo, not for production.)
+services:
+  - type: web
+    name: library-pro-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /index.php?route=auth/login
+    envVars:
+      - key: DB_DRIVER
+        value: sqlite
+      - key: LIBRARY_DB
+        value: /var/www/html/database/library.db
+      - key: DEMO_MODE
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: BASE_URL
+        sync: false          # set to https://<your-service>.onrender.com after the first deploy
