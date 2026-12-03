@@ -12,7 +12,7 @@
 ![License](https://img.shields.io/badge/license-MIT-blue)
 [![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
 
-<sub>Replace `OWNER/REPO` in the CI badge with your GitHub path after pushing.</sub>
+<sub>Replace `Ishanrajapaksha2003-ai/LibraryPro` in the CI badge with your GitHub path after pushing.</sub>
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
