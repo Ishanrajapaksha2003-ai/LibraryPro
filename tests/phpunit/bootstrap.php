@@ -6,6 +6,6 @@ putenv('DB_DRIVER=sqlite');
 putenv('LIBRARY_DB=' . sys_get_temp_dir() . '/library_phpunit_' . getmypid() . '.db');
 putenv('CACHE_ENABLED=0');
 
-require BASE_PATH . '/app/core/helpers.php';
-require BASE_PATH . '/app/core/autoload.php';
+require_once BASE_PATH . '/app/core/helpers.php';
+require_once BASE_PATH . '/app/core/autoload.php';
 register_shutdown_function(static fn() => @unlink((string) getenv('LIBRARY_DB')));
